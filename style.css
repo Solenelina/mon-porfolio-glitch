@@ -1,0 +1,433 @@
+/* -----------------------------------------------------------
+   1. VARIABLES & RESET
+----------------------------------------------------------- */
+:root {
+    /* Normal Theme */
+    --bg-normal: #ffffff;
+    --text-normal: #333333;
+    --accent-normal: #0056b3;
+    --font-normal: 'Roboto', sans-serif;
+
+    /* Glitch Theme */
+    --bg-glitch: #050505;
+    --text-glitch: #00ff41;
+    /* Matrix Green */
+    --accent-glitch: #ff00ff;
+    /* Cyber Pink */
+    --font-glitch: 'Space Mono', monospace;
+    --font-title-glitch: 'Rubik Glitch', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.5s ease;
+    /* Smooth transition for basic props */
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* -----------------------------------------------------------
+   2. MODE: NORMAL (The Mask)
+----------------------------------------------------------- */
+body.mode-normal {
+    background-color: var(--bg-normal);
+    color: var(--text-normal);
+    font-family: var(--font-normal);
+    line-height: 1.6;
+}
+
+body.mode-normal #app-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+body.mode-normal .cv-header {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.mode-normal .name {
+    font-size: 2.5rem;
+    color: #222;
+}
+
+body.mode-normal .title {
+    font-size: 1.2rem;
+    color: #666;
+    font-weight: 400;
+}
+
+body.mode-normal .contact-info {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+body.mode-normal .section-title {
+    font-size: 1.5rem;
+    color: var(--accent-normal);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+body.mode-normal .cv-item {
+    margin-bottom: 20px;
+}
+
+body.mode-normal .item-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+body.mode-normal .item-company {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+body.mode-normal .item-details {
+    padding-left: 20px;
+    color: #444;
+}
+
+body.mode-normal .skill-tag {
+    display: inline-block;
+    background: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+body.mode-normal .project-card {
+    background: #f9f9f9;
+    padding: 15px;
+    border-left: 4px solid #ccc;
+    margin-bottom: 15px;
+}
+
+body.mode-normal .card-glitch-layer {
+    display: none;
+}
+
+body.mode-normal #glitch-canvas {
+    display: none;
+}
+
+body.mode-normal #trigger-btn {
+    background: var(--accent-normal);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-normal);
+}
+
+body.mode-normal .btn-glitch {
+    display: none;
+}
+
+/* -----------------------------------------------------------
+   3. MODE: GLITCH (The Reveal)
+----------------------------------------------------------- */
+body.mode-glitch {
+    background-color: var(--bg-glitch);
+    color: var(--text-glitch);
+    font-family: var(--font-glitch);
+}
+
+body.mode-glitch #app-container {
+    max-width: 100%;
+    padding: 20px;
+    background: transparent;
+    box-shadow: none;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header Explosion */
+body.mode-glitch .cv-header {
+    border-bottom: 2px solid var(--accent-glitch);
+    flex-direction: column;
+    align-items: flex-start;
+    transform: skewX(-10deg);
+}
+
+body.mode-glitch .name {
+    font-family: var(--font-title-glitch);
+    font-size: 5rem;
+    color: #fff;
+    text-shadow: 3px 3px 0 var(--accent-glitch), -3px -3px 0 var(--text-glitch);
+    animation: shake 0.5s infinite;
+}
+
+body.mode-glitch .title {
+    color: var(--accent-glitch);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+/* Section Transformation */
+body.mode-glitch .cv-section {
+    border: 1px solid #333;
+    padding: 20px;
+    margin-bottom: 40px;
+    background: rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+body.mode-glitch .cv-section::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 1px dashed var(--text-glitch);
+    z-index: -1;
+    animation: pulse-border 2s infinite;
+}
+
+body.mode-glitch .section-title {
+    font-family: var(--font-title-glitch);
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+/* Projects Grid */
+body.mode-glitch .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+body.mode-glitch .project-card {
+    position: relative;
+    background: #000;
+    border: 2px solid var(--text-glitch);
+    padding: 20px;
+    overflow: hidden;
+}
+
+body.mode-glitch .card-inner {
+    opacity: 0.2;
+    /* Hide normal content slightly */
+}
+
+body.mode-glitch .card-glitch-layer {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    color: var(--accent-glitch);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+}
+
+body.mode-glitch .project-card:hover .card-glitch-layer {
+    transform: translateY(0);
+}
+
+/* Button Transformation */
+body.mode-glitch #trigger-btn {
+    background: transparent;
+    border: 2px solid red;
+    color: red;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+body.mode-glitch .btn-text {
+    display: none;
+}
+
+body.mode-glitch .btn-glitch {
+    display: block;
+    font-weight: bold;
+}
+
+/* Canvas */
+#glitch-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* -----------------------------------------------------------
+   4. ANIMATIONS
+----------------------------------------------------------- */
+@keyframes shake {
+    0% {
+        transform: translate(1px, 1px) rotate(0deg);
+    }
+
+    10% {
+        transform: translate(-1px, -2px) rotate(-1deg);
+    }
+
+    20% {
+        transform: translate(-3px, 0px) rotate(1deg);
+    }
+
+    30% {
+        transform: translate(3px, 2px) rotate(0deg);
+    }
+
+    40% {
+        transform: translate(1px, -1px) rotate(1deg);
+    }
+
+    50% {
+        transform: translate(-1px, 2px) rotate(-1deg);
+    }
+
+    60% {
+        transform: translate(-3px, 1px) rotate(0deg);
+    }
+
+    70% {
+        transform: translate(3px, 1px) rotate(-1deg);
+    }
+
+    80% {
+        transform: translate(-1px, -1px) rotate(1deg);
+    }
+
+    90% {
+        transform: translate(1px, 2px) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(1px, -2px) rotate(-1deg);
+    }
+}
+
+@keyframes pulse-border {
+    0% {
+        border-color: var(--text-glitch);
+        opacity: 1;
+    }
+
+    50% {
+        border-color: var(--accent-glitch);
+        opacity: 0.5;
+    }
+
+    100% {
+        border-color: var(--text-glitch);
+        opacity: 1;
+    }
+}
+
+/* Glitch Text Effect Class (Applied via JS) */
+.glitch-active {
+    position: relative;
+    color: white;
+}
+
+.glitch-active::before,
+.glitch-active::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-glitch);
+}
+
+.glitch-active::before {
+    left: 2px;
+    text-shadow: -1px 0 red;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+
+.glitch-active::after {
+    left: -2px;
+    text-shadow: -1px 0 blue;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+    0% {
+        clip: rect(20px, 9999px, 15px, 0);
+    }
+
+    20% {
+        clip: rect(50px, 9999px, 80px, 0);
+    }
+
+    40% {
+        clip: rect(10px, 9999px, 90px, 0);
+    }
+
+    60% {
+        clip: rect(60px, 9999px, 30px, 0);
+    }
+
+    80% {
+        clip: rect(80px, 9999px, 10px, 0);
+    }
+
+    100% {
+        clip: rect(30px, 9999px, 50px, 0);
+    }
+}
+
+@keyframes glitch-anim-2 {
+    0% {
+        clip: rect(10px, 9999px, 80px, 0);
+    }
+
+    20% {
+        clip: rect(80px, 9999px, 10px, 0);
+    }
+
+    40% {
+        clip: rect(30px, 9999px, 50px, 0);
+    }
+
+    60% {
+        clip: rect(90px, 9999px, 20px, 0);
+    }
+
+    80% {
+        clip: rect(50px, 9999px, 60px, 0);
+    }
+
+    100% {
+        clip: rect(20px, 9999px, 90px, 0);
+    }
+}

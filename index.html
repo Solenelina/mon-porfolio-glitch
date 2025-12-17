@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solène Martin - CV</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Normal: Roboto | Glitch: Space Mono, Rubik Glitch -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Rubik+Glitch&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mode-normal">
+
+    <!-- CANVAS BACKGROUND (Only visible in Glitch Mode) -->
+    <canvas id="glitch-canvas"></canvas>
+
+    <div id="app-container">
+
+        <!-- HEADER -->
+        <header class="cv-header">
+            <div class="header-content">
+                <h1 class="name" data-text="SOLÈNE MARTIN">Solène Martin</h1>
+                <h2 class="title" data-text="CREATIVE DEVELOPER">Project Manager & Developer</h2>
+                <div class="contact-info">
+                    <span>solenelina@gmail.com</span> | <span>Paris, France</span>
+                </div>
+            </div>
+            <!-- THE TRIGGER -->
+            <button id="trigger-btn" onclick="toggleGlitch()">
+                <span class="btn-text">Enable Creative Mode</span>
+                <span class="btn-glitch">BREAK THE RULES</span>
+            </button>
+        </header>
+
+        <main>
+            <!-- SECTION: SUMMARY -->
+            <section class="cv-section" id="summary">
+                <h3 class="section-title" data-text="/// MISSION_LOG">Professional Summary</h3>
+                <p class="section-content">
+                    Rigorous and organized professional with a strong background in computer science.
+                    Dedicated to building efficient back-end systems and managing projects with precision.
+                    Seeking a stable position in a reputable company.
+                </p>
+            </section>
+
+            <!-- SECTION: EXPERIENCE -->
+            <section class="cv-section" id="experience">
+                <h3 class="section-title" data-text="/// SYSTEM_OVERRIDE">Experience</h3>
+
+                <div class="cv-item">
+                    <div class="item-header">
+                        <span class="item-role">Apprentice Developer</span>
+                        <span class="item-date">2023 - Present</span>
+                    </div>
+                    <div class="item-company">Tech Corp</div>
+                    <ul class="item-details">
+                        <li>Maintained legacy codebases.</li>
+                        <li>Optimized SQL queries for reporting.</li>
+                        <li>Followed strict waterfall methodologies.</li>
+                    </ul>
+                </div>
+
+                <div class="cv-item">
+                    <div class="item-header">
+                        <span class="item-role">Intern</span>
+                        <span class="item-date">2022</span>
+                    </div>
+                    <div class="item-company">Mobility Online</div>
+                    <ul class="item-details">
+                        <li>Assisted with database migration.</li>
+                        <li>Wrote documentation for internal tools.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION: SKILLS -->
+            <section class="cv-section" id="skills">
+                <h3 class="section-title" data-text="/// WEAPON_LOADOUT">Skills</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Project Management</span>
+                    <span class="skill-tag">Office Suite</span>
+                </div>
+            </section>
+
+            <!-- SECTION: PROJECTS (Hidden in Normal, Explodes in Glitch) -->
+            <section class="cv-section" id="projects">
+                <h3 class="section-title" data-text="/// SECRET_ARCHIVES">Projects</h3>
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card">
+                        <div class="card-inner">
+                            <h4>BTSPlay</h4>
+                            <p>A standard PHP application for video management.</p>
+                        </div>
+                        <div class="card-glitch-layer">
+                            <h4>CYBER_PLAY</h4>
+                            <p>REVOLUTIONARY MEDIA STREAMING ARCHITECTURE.</p>
+                        </div>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="project-card">
+                        <div class="card-inner">
+                            <h4>Classroom Script</h4>
+                            <p>Automated script for repository creation.</p>
+                        </div>
+                        <div class="card-glitch-layer">
+                            <h4>AUTO_BOT_V1</h4>
+                            <p>SELF-REPLICATING CODE INFRASTRUCTURE.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>© 2025 Solène Martin. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- AUDIO (Optional, for effect) -->
+    <!-- <audio id="glitch-sound" src="glitch.mp3"></audio> -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
